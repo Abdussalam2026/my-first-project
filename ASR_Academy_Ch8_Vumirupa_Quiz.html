@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASR Academy | অধ্যায় ৮: ভূমিরূপ | Interactive Quiz</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+
+  :root {
+    --green: #1a7a2e;
+    --green-dark: #0f5c20;
+    --green-light: #e8f5eb;
+    --accent: #f5a623;
+    --accent-dark: #c8881a;
+    --red: #c0392b;
+    --bg: #f0f7f1;
+    --white: #ffffff;
+    --text: #1a2e1e;
+    --text-light: #4a6250;
+    --border: #b8dbc0;
+    --correct: #1a7a2e;
+    --wrong: #c0392b;
+    --shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Hind Siliguri', 'SolaimanLipi', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 100%);
+    color: white;
+    text-align: center;
+    padding: 24px 16px 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: -20px;
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .logo-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--green-dark);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .header p {
+    font-size: 14px;
+    opacity: 0.85;
+    margin-bottom: 14px;
+  }
+
+  /* TAB NAV */
+  .tab-nav {
+    display: flex;
+    background: var(--green-dark);
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 2px;
+    padding: 0 4px 4px;
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto;
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.75);
+    border: none;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 6px 6px 0 0;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: var(--bg);
+    color: var(--green-dark);
+    border-bottom: 3px solid var(--accent);
+  }
+  .tab-btn:hover:not(.active) {
+    background: rgba(255,255,255,0.2);
+    color: white;
+  }
+
+  /* SECTIONS */
+  .section { display: none; padding: 16px; max-width: 760px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  /* SCORE BAR */
+  .score-bar {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    background: white;
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .score-chip {
+    background: var(--green-light);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--green-dark);
+  }
+  .score-chip.highlight {
+    background: var(--accent);
+    border-color: var(--accent-dark);
+    color: var(--green-dark);
+  }
+
+  /* SECTION TITLE */
+  .sec-title {
+    text-align: center;
+    margin: 20px 0 16px;
+  }
+  .sec-title h2 {
+    font-size: 20px;
+    color: var(--green-dark);
+    font-weight: 700;
+  }
+  .sec-title p {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+  .divider {
+    height: 3px;
+    width: 60px;
+    background: var(--accent);
+    border-radius: 4px;
+    margin: 8px auto 0;
+  }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+    transition: transform 0.15s;
+  }
+  .q-card:hover { transform: translateY(-1px); }
+
+  .q-header {
+    background: linear-gradient(90deg, var(--green-dark), var(--green));
+    color: white;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .q-num {
+    background: var(--accent);
+    color: var(--green-dark);
+    font-weight: 700;
+    font-size: 13px;
+    border-radius: 50%;
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .q-text {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  /* MCQ OPTIONS */
+  .options { padding: 14px 16px; }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    background: var(--green-light);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s;
+    line-height: 1.5;
+  }
+  .opt-btn:last-child { margin-bottom: 0; }
+  .opt-btn:hover:not(:disabled) {
+    background: #d4edda;
+    border-color: var(--green);
+    transform: translateX(3px);
+  }
+  .opt-label {
+    background: var(--green);
+    color: white;
+    border-radius: 50%;
+    width: 22px; height: 22px;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opt-btn.correct {
+    background: #d4edda;
+    border-color: var(--correct);
+  }
+  .opt-btn.correct .opt-label { background: var(--correct); }
+  .opt-btn.wrong {
+    background: #fde8e6;
+    border-color: var(--wrong);
+  }
+  .opt-btn.wrong .opt-label { background: var(--wrong); }
+  .opt-btn:disabled { cursor: default; }
+
+  /* FEEDBACK */
+  .feedback {
+    display: none;
+    margin: 0 16px 14px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    align-items: center;
+    gap: 8px;
+  }
+  .feedback.show { display: flex; }
+  .feedback.ok { background: #d4edda; color: var(--correct); border: 1.5px solid var(--correct); }
+  .feedback.err { background: #fde8e6; color: var(--wrong); border: 1.5px solid var(--wrong); }
+
+  /* FILL IN BLANKS */
+  .fill-body { padding: 16px; }
+  .fill-sentence {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 2;
+    margin-bottom: 10px;
+  }
+  .blank-input {
+    border: none;
+    border-bottom: 2.5px solid var(--green);
+    background: transparent;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--green-dark);
+    width: 130px;
+    padding: 2px 4px;
+    outline: none;
+    text-align: center;
+  }
+  .blank-input.correct { border-color: var(--correct); background: #d4edda; border-radius: 4px; }
+  .blank-input.wrong { border-color: var(--wrong); background: #fde8e6; border-radius: 4px; }
+  .check-btn {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: background 0.18s;
+  }
+  .check-btn:hover { background: var(--green-dark); }
+  .check-btn:disabled { background: #aaa; cursor: default; }
+
+  /* MATCHING */
+  .match-body { padding: 16px; }
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .match-left, .match-right { display: flex; flex-direction: column; gap: 6px; }
+  .match-item {
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 2px solid var(--border);
+    background: var(--green-light);
+    cursor: pointer;
+    transition: all 0.18s;
+    min-height: 44px;
+    display: flex; align-items: center;
+  }
+  .match-item.selected { border-color: var(--accent); background: #fff8e6; box-shadow: 0 0 0 3px rgba(245,166,35,0.3); }
+  .match-item.matched-ok { border-color: var(--correct); background: #d4edda; cursor: default; }
+  .match-item.matched-err { border-color: var(--wrong); background: #fde8e6; }
+  .match-col-label { font-size: 12px; font-weight: 700; color: var(--green-dark); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+
+  /* SHORT Q */
+  .short-body { padding: 16px; }
+  .short-input {
+    width: 100%;
+    min-height: 70px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    outline: none;
+    transition: border 0.18s;
+    background: var(--green-light);
+  }
+  .short-input:focus { border-color: var(--green); }
+  .reveal-btn {
+    background: var(--accent);
+    color: var(--green-dark);
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.18s;
+  }
+  .reveal-btn:hover { background: var(--accent-dark); }
+  .model-ans {
+    display: none;
+    background: #e8f5eb;
+    border-left: 4px solid var(--green);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .model-ans.show { display: block; }
+  .ans-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  /* RESULT PANEL */
+  .result-panel {
+    background: white;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 28px 20px;
+    text-align: center;
+    margin: 20px 0;
+    border: 2px solid var(--border);
+  }
+  .result-emoji { font-size: 56px; margin-bottom: 12px; }
+  .result-score { font-size: 40px; font-weight: 700; color: var(--green-dark); }
+  .result-label { font-size: 16px; color: var(--text-light); margin: 4px 0 20px; }
+  .result-bar { background: #e0e0e0; border-radius: 20px; height: 14px; overflow: hidden; margin-bottom: 20px; }
+  .result-fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--accent)); border-radius: 20px; transition: width 1.2s ease; }
+  .restart-btn {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.18s;
+    margin: 4px;
+  }
+  .restart-btn:hover { background: var(--green-dark); }
+  .restart-btn.secondary { background: var(--accent); color: var(--green-dark); }
+
+  /* SUBMIT SECTION */
+  .submit-area {
+    text-align: center;
+    padding: 20px 0;
+  }
+  .submit-btn {
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    color: white;
+    border: none;
+    padding: 14px 40px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    transition: all 0.2s;
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.2); }
+  .submit-btn:disabled { background: #aaa; cursor: default; transform: none; }
+
+  /* INFO BANNER */
+  .info-banner {
+    background: linear-gradient(135deg, var(--green-dark), var(--green));
+    color: white;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .info-banner strong { color: var(--accent); }
+
+  /* PROGRESS */
+  .prog-wrap { margin: 0 0 16px; }
+  .prog-bar { background: var(--border); border-radius: 10px; height: 6px; }
+  .prog-fill { background: var(--green); height: 100%; border-radius: 10px; transition: width 0.3s; }
+  .prog-label { font-size: 12px; color: var(--text-light); margin-top: 4px; text-align: right; }
+
+  /* TAG */
+  .tag { display: inline-block; background: var(--accent); color: var(--green-dark); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; margin-bottom: 6px; }
+
+  /* FOOTER */
+  .footer { text-align: center; padding: 20px; font-size: 12px; color: var(--text-light); }
+  .footer strong { color: var(--green-dark); }
+
+  @media (max-width: 480px) {
+    .header h1 { font-size: 18px; }
+    .match-grid { grid-template-columns: 1fr; }
+    .q-text { font-size: 14px; }
+    .opt-btn { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-badge">🌿 ASR Academy</div>
+  <h1>অধ্যায় ৮: ভূমিরূপ</h1>
+  <p>পঞ্চম শ্রেণি | প্রাথমিক বিজ্ঞান | প্রান্তিক ও বৃত্তি পরীক্ষার সম্পূর্ণ প্রস্তুতি</p>
+</div>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('mcq')">📝 MCQ কুইজ</button>
+  <button class="tab-btn" onclick="showTab('fill')">✏️ শূন্যস্থান</button>
+  <button class="tab-btn" onclick="showTab('match')">🔗 মিলকরণ</button>
+  <button class="tab-btn" onclick="showTab('short')">🔤 সংক্ষিপ্ত</button>
+  <button class="tab-btn" onclick="showTab('long')">📄 বড় প্রশ্ন</button>
+</div>
+
+<div class="score-bar">
+  <div class="score-chip" id="mcq-score-chip">MCQ: ০/৩৫</div>
+  <div class="score-chip" id="fill-score-chip">শূন্যস্থান: ০/১৫</div>
+  <div class="score-chip highlight" id="total-chip">মোট: ০ পয়েন্ট</div>
+</div>
+
+<!-- ===== MCQ SECTION ===== -->
+<div class="section active" id="sec-mcq">
+  <div class="sec-title">
+    <div class="tag">📝 বহুনির্বাচনি প্রশ্ন</div>
+    <h2>MCQ চ্যালেঞ্জ — ৩৫টি প্রশ্ন</h2>
+    <p>প্রতিটি সঠিক উত্তরে ১ নম্বর পাবে</p>
+    <div class="divider"></div>
+  </div>
+
+  <div class="prog-wrap">
+    <div class="prog-bar"><div class="prog-fill" id="mcq-prog" style="width:0%"></div></div>
+    <div class="prog-label" id="mcq-prog-label">০/৩৫ উত্তর দেওয়া হয়েছে</div>
+  </div>
+
+  <div id="mcq-container"></div>
+
+  <div class="submit-area">
+    <button class="submit-btn" id="mcq-submit" onclick="submitMCQ()">📊 ফলাফল দেখো</button>
+  </div>
+  <div id="mcq-result" style="display:none"></div>
+</div>
+
+<!-- ===== FILL IN BLANKS ===== -->
+<div class="section" id="sec-fill">
+  <div class="sec-title">
+    <div class="tag">✏️ শূন্যস্থান পূরণ</div>
+    <h2>শূন্যস্থান পূরণ — ১৫টি</h2>
+    <p>সঠিক শব্দ বসিয়ে শূন্যস্থান পূরণ করো</p>
+    <div class="divider"></div>
+  </div>
+
+  <div id="fill-container"></div>
+
+  <div class="submit-area">
+    <button class="submit-btn" onclick="submitFill()">📊 শূন্যস্থানের ফলাফল</button>
+  </div>
+  <div id="fill-result" style="display:none"></div>
+</div>
+
+<!-- ===== MATCHING ===== -->
+<div class="section" id="sec-match">
+  <div class="sec-title">
+    <div class="tag">🔗 ডান-বাম মিলকরণ</div>
+    <h2>মিলকরণ — ৩টি সেট</h2>
+    <p>বাম পাশের সাথে ডান পাশ মিল করো</p>
+    <div class="divider"></div>
+  </div>
+  <div id="match-container"></div>
+</div>
+
+<!-- ===== SHORT Q ===== -->
+<div class="section" id="sec-short">
+  <div class="sec-title">
+    <div class="tag">🔤 সংক্ষিপ্ত প্রশ্ন</div>
+    <h2>সংক্ষিপ্ত উত্তর — ১২টি প্রশ্ন</h2>
+    <p>উত্তর লিখে 'মডেল উত্তর দেখো' বাটনে ক্লিক করো</p>
+    <div class="divider"></div>
+  </div>
+  <div id="short-container"></div>
+</div>
+
+<!-- ===== LONG Q ===== -->
+<div class="section" id="sec-long">
+  <div class="sec-title">
+    <div class="tag">📄 বর্ণনামূলক প্রশ্ন</div>
+    <h2>বড় প্রশ্ন — ৮টি</h2>
+    <p>বৃত্তি ও প্রান্তিক পরীক্ষার জন্য গুরুত্বপূর্ণ</p>
+    <div class="divider"></div>
+  </div>
+  <div class="info-banner">
+    💡 <strong>টিপস:</strong> বড় প্রশ্নের উত্তরে — সংজ্ঞা + উদাহরণ + বাংলাদেশ প্রসঙ্গ যোগ করলে পূর্ণ নম্বর পাওয়া সহজ হয়।
+  </div>
+  <div id="long-container"></div>
+</div>
+
+<div class="footer">
+  <strong>ASR Academy</strong> | পঞ্চম শ্রেণি বিজ্ঞান | অধ্যায় ৮: ভূমিরূপ<br>
+  ২০২৬ শিক্ষাক্রম অনুযায়ী প্রস্তুতকৃত
+</div>
+
+<script>
+// ===== DATA =====
+
+const mcqData = [
+  { q: "ভূপৃষ্ঠের বিভিন্ন অঞ্চলের বৈচিত্র্যময় গঠনগত আকৃতিকে কী বলে?", opts: ["ভূমিরূপ", "জলবায়ু", "মৃত্তিকা", "বাস্তুতন্ত্র"], ans: 0 },
+  { q: "স্থলভাগের ভূমিরূপকে প্রধানত কয় ভাগে ভাগ করা হয়?", opts: ["দুই", "তিন", "চার", "পাঁচ"], ans: 1 },
+  { q: "পর্বতের উচ্চতা সমুদ্রপৃষ্ঠ থেকে সাধারণত কত মিটার বা তার বেশি হয়?", opts: ["২০০", "৪০০", "৬০০", "৮০০"], ans: 2 },
+  { q: "বিশ্বের সবচেয়ে উঁচু মালভূমির নাম কী?", opts: ["দাক্ষিণাত্যের মালভূমি", "তিব্বতের মালভূমি", "পামির মালভূমি", "ছোটনাগপুরের মালভূমি"], ans: 1 },
+  { q: "মালভূমিকে 'টেবিলল্যান্ড' বলা হয় কেন?", opts: ["এটি পর্বতের চেয়ে উঁচু বলে", "উপরিভাগ প্রায় টেবিলের মতো সমতল বলে", "সমভূমির চেয়ে নিচু বলে", "এতে কৃষিকাজ হয় বলে"], ans: 1 },
+  { q: "সমভূমি অঞ্চলের মাটি উর্বর হয় কেন?", opts: ["সূর্যালোক বেশি পায় বলে", "নদীবাহিত পলিমাটি দিয়ে গঠিত বলে", "বৃষ্টিপাত কম হয় বলে", "উচ্চতা বেশি বলে"], ans: 1 },
+  { q: "বাংলাদেশের অধিকাংশ অঞ্চল কোন ভূমিরূপ দ্বারা গঠিত?", opts: ["পাহাড়", "পর্বত", "মালভূমি", "সমভূমি"], ans: 3 },
+  { q: "নিচের কোন জেলাগুলোতে পাহাড়ি ভূমি দেখা যায়?", opts: ["ঢাকা ও খুলনা", "সিলেট, চট্টগ্রাম ও বান্দরবান", "রাজশাহী ও বরিশাল", "যশোর ও কুষ্টিয়া"], ans: 1 },
+  { q: "সমুদ্রতীরের অগভীর অংশকে কী বলে?", opts: ["মহীঢাল", "মহীসোপান", "গভীর সমুদ্রখাত", "গভীর সমুদ্রের সমভূমি"], ans: 1 },
+  { q: "মহীসোপান থেকে গভীর সমুদ্রের দিকে নেমে যাওয়া ঢালু অংশকে কী বলে?", opts: ["মহীঢাল", "মহীসোপান", "শৈলশিরা", "দ্বীপ"], ans: 0 },
+  { q: "মহাসাগরের সবচেয়ে গভীর গিরিখাত বা অংশকে কী বলে?", opts: ["মহীসোপান", "মহীঢাল", "গভীর সমুদ্রখাত", "গভীর সমুদ্রের সমভূমি"], ans: 2 },
+  { q: "সমুদ্রতলের ভূমিরূপ কয় প্রকার?", opts: ["দুই", "তিন", "চার", "পাঁচ"], ans: 2 },
+  { q: "নিচের কোনটি ভূমিরূপ পরিবর্তনের প্রাকৃতিক কারণ?", opts: ["পাহাড় কাটা", "বনভূমি ধ্বংস", "আগ্নেয়গিরির অগ্ন্যুৎপাত", "নগরায়ন"], ans: 2 },
+  { q: "নিচের কোনটি ভূমিরূপ পরিবর্তনের মানবসৃষ্ট কারণ?", opts: ["ভূমিকম্প", "হিমবাহ", "নদীভাঙন", "অপরিকল্পিত নগরায়ন"], ans: 3 },
+  { q: "বর্ষাকালে নদীর তীব্র স্রোতে নদীতীর ভেঙে যাওয়াকে কী বলে?", opts: ["নদীভাঙন", "ভূমিধস", "সুনামি", "হিমবাহ"], ans: 0 },
+  { q: "মরু অঞ্চলে বাতাসে বাহিত ধুলাবালির স্তূপকে কী বলে?", opts: ["মালভূমি", "বালিয়াড়ি", "পলিভূমি", "চর"], ans: 1 },
+  { q: "সাগরের নিচে ভূমিকম্পের ফলে সৃষ্ট বিশাল সামুদ্রিক ঢেউকে কী বলে?", opts: ["সুনামি", "বালিয়াড়ি", "হিমবাহ", "নদীভাঙন"], ans: 0 },
+  { q: "পাহাড়ি এলাকায় গাছপালা কেটে ফেললে কীসের ঝুঁকি বাড়ে?", opts: ["ভূমিকম্পের", "ভূমিধসের", "বন্যার", "খরার"], ans: 1 },
+  { q: "অপরিকল্পিতভাবে নদী খনন ও বালু উত্তোলনের ফলে কী ঘটতে পারে?", opts: ["নদীর গতিপথ বদলে ভাঙন সৃষ্টি হতে পারে", "নদীর পানি পরিষ্কার হয়", "বন্যার ঝুঁকি কমে যায়", "নদীর গভীরতা কমে যায়"], ans: 0 },
+  { q: "নদীতে বাঁধ নির্মাণের ফলে সাধারণত কী পরিবর্তন হয়?", opts: ["নদীর স্বাভাবিক গতিপথ বদলে যায়", "নদীর পানি বাড়ে না", "নদী শুকিয়ে যায় না", "কোনো পরিবর্তন হয় না"], ans: 0 },
+  { q: "ফারাক্কা বাঁধের কারণে বাংলাদেশের নদীগুলোর কী ক্ষতি হয়েছে?", opts: ["নাব্যতা বৃদ্ধি পেয়েছে", "নাব্যতা হারিয়েছে", "পানি বৃদ্ধি পেয়েছে", "কোনো পরিবর্তন হয়নি"], ans: 1 },
+  { q: "শিল্প-কারখানার বর্জ্য সরাসরি নদীতে ফেললে কী হয়?", opts: ["মাছের উৎপাদন বাড়ে", "পানি ও মাটি দূষিত হয়", "নদীর নাব্যতা বাড়ে", "নদীর পানি পরিষ্কার হয়"], ans: 1 },
+  { q: "খরা মৌসুমে সেচের জন্য অতিরিক্ত ভূগর্ভস্থ পানি উত্তোলনের ফলে কীসের ঝুঁকি বাড়ে?", opts: ["বন্যার", "ভূমিধসের", "সুনামির", "হিমবাহের"], ans: 1 },
+  { q: "ইটভাটার প্রধান ক্ষতিকর প্রভাব কোনটি?", opts: ["মাটির গুণাগুণ নষ্ট হয় ও বায়ুদূষণ ঘটে", "মাটির উর্বরতা বাড়ে", "বৃষ্টিপাত বাড়ে", "নদীভাঙন কমে"], ans: 0 },
+  { q: "ভূমিক্ষয় রোধ করার সবচেয়ে কার্যকর উপায় কোনটি?", opts: ["পাহাড় কাটা", "বেশি করে গাছ লাগানো", "নদী ভরাট করা", "বন উজাড় করা"], ans: 1 },
+  { q: "মানবসৃষ্ট ভূমিরূপ পরিবর্তন রোধে কোনটি করা উচিত?", opts: ["পাহাড় কেটে রাস্তা তৈরি", "বন উজাড় করে চাষাবাদ", "পরিকল্পিত নগরায়ন", "নদী ভরাট"], ans: 2 },
+  { q: "বৈশ্বিক উষ্ণতা বৃদ্ধির একটি বড় কারণ কী?", opts: ["বেশি গাছ লাগানো", "বায়ুমণ্ডলে কার্বন ডাইঅক্সাইড বৃদ্ধি", "নদীর পানি বৃদ্ধি", "মালভূমির উচ্চতা বৃদ্ধি"], ans: 1 },
+  { q: "মেরু অঞ্চলের হিমবাহ দ্রুত গলে যাওয়ার একটি কারণ কী?", opts: ["বৈশ্বিক উষ্ণতা বৃদ্ধি", "বনভূমি বৃদ্ধি", "সমভূমির সম্প্রসারণ", "মালভূমির ক্ষয়"], ans: 0 },
+  { q: "পরিবেশ সংরক্ষণ বলতে কী বোঝায়?", opts: ["নতুন ভূমি তৈরি করা", "পরিবেশকে রক্ষা করে প্রাকৃতিক বৈশিষ্ট্য ফিরিয়ে আনা", "শুধু গাছ কাটা বন্ধ করা", "নদী ভরাট করা"], ans: 1 },
+  { q: "সমভূমি অঞ্চলের মানুষের প্রধান জীবিকা সাধারণত কী?", opts: ["মৎস্য শিকার", "কৃষিকাজ", "খনিজ উত্তোলন", "পশুপালন"], ans: 1 },
+  { q: "পৃথিবীর অধিকাংশ মানুষ কোন ভূমিরূপে বাস করতে পছন্দ করে?", opts: ["পাহাড়ে", "পর্বতে", "মালভূমিতে", "সমভূমিতে"], ans: 3 },
+  { q: "আগ্নেয়গিরির অগ্ন্যুৎপাতের ফলে নির্গত তরল পদার্থকে কী বলে?", opts: ["পলি", "লাভা", "বালিয়াড়ি", "হিমবাহ"], ans: 1 },
+  { q: "২০১৫ সালে নেপালে সংঘটিত ভূমিরূপ পরিবর্তনকারী প্রাকৃতিক দুর্যোগ কোনটি?", opts: ["ভূমিকম্প", "সুনামি", "অগ্ন্যুৎপাত", "বন্যা"], ans: 0 },
+  { q: "২০২১ সালে ইন্দোনেশিয়ার জাভা দ্বীপে কোন প্রাকৃতিক ঘটনা ঘটে?", opts: ["ভূমিকম্প", "আগ্নেয়গিরির অগ্ন্যুৎপাত", "সুনামি", "হিমবাহ"], ans: 1 },
+  { q: "মানুষের জীবনযাপন পদ্ধতি কীসের ওপর নির্ভর করে গড়ে ওঠে?", opts: ["শুধু জলবায়ুর ওপর", "ভূমিরূপ ও জলবায়ু উভয়ের ওপর", "শুধু ভূমিরূপের ওপর", "কোনোটির ওপরই নয়"], ans: 1 }
+];
+
+const fillData = [
+  { sentence: "ভূপৃষ্ঠের বৈচিত্র্যময় গঠনগত আকৃতিকে _____ বলে।", ans: "ভূমিরূপ" },
+  { sentence: "স্থলভাগের ভূমিরূপকে প্রধানত _____ ভাগে ভাগ করা হয়।", ans: "তিন" },
+  { sentence: "বিশ্বের সবচেয়ে উঁচু মালভূমি হলো _____ মালভূমি।", ans: "তিব্বতের" },
+  { sentence: "বাংলাদেশের অধিকাংশ অঞ্চল _____ দ্বারা গঠিত।", ans: "সমভূমি" },
+  { sentence: "সমভূমি _____ মাটি দিয়ে গঠিত বলে এখানকার মাটি উর্বর।", ans: "পলি" },
+  { sentence: "মরু অঞ্চলে বায়ুপ্রবাহে সৃষ্ট ধুলাবালির স্তূপকে _____ বলে।", ans: "বালিয়াড়ি" },
+  { sentence: "সাগরের নিচে ভূমিকম্পের ফলে সৃষ্ট বিশাল সামুদ্রিক ঢেউকে _____ বলে।", ans: "সুনামি" },
+  { sentence: "মহাসাগরের তলদেশে মহাদেশের সংলগ্ন অগভীর অংশকে _____ বলে।", ans: "মহীসোপান" },
+  { sentence: "নদীতে বাঁধ নির্মাণের কারণে বাংলাদেশের নদীগুলো _____ হারিয়েছে।", ans: "নাব্যতা" },
+  { sentence: "ইটভাটার ধোঁয়া _____ দূষণ ঘটায়।", ans: "বায়ু" },
+  { sentence: "বনভূমি ধ্বংসের ফলে মাটির _____ হয় এবং তাপমাত্রা বৃদ্ধি পায়।", ans: "ক্ষয়" },
+  { sentence: "ভূমিরূপ পরিবর্তন রোধে _____ নগরায়ন নিশ্চিত করা জরুরি।", ans: "পরিকল্পিত" },
+  { sentence: "বাংলাদেশে _____ বাঁধের কারণে নদীগুলো নাব্যতা হারিয়েছে।", ans: "ফারাক্কা" },
+  { sentence: "মেরু অঞ্চলে বরফের ধীর প্রবাহকে _____ বলে।", ans: "হিমবাহ" },
+  { sentence: "পরিবেশকে রক্ষা করে প্রাকৃতিক বৈশিষ্ট্য ফিরিয়ে আনার প্রক্রিয়াকে _____ বলে।", ans: "পরিবেশ সংরক্ষণ" }
+];
+
+const matchData = [
+  {
+    title: "সেট-১: ভূমিরূপের বৈশিষ্ট্য",
+    left: ["পাহাড়-পর্বত", "মালভূমি", "সমভূমি", "বালিয়াড়ি", "সুনামি"],
+    right: ["টেবিলের মতো সমতল উপরিভাগ", "৬০০ মিটারের বেশি উঁচু", "নদীবাহিত পলিমাটি দিয়ে গঠিত", "মরু অঞ্চলে বায়ুপ্রবাহে সৃষ্ট", "সাগরের নিচে ভূমিকম্পের ফলে সৃষ্ট"],
+    pairs: [1, 0, 2, 3, 4]
+  },
+  {
+    title: "সেট-২: কারণ ও শ্রেণি",
+    left: ["ভূমিকম্প", "বন উজাড়", "আগ্নেয়গিরির অগ্ন্যুৎপাত", "নদীতে বাঁধ", "হিমবাহ"],
+    right: ["মানবসৃষ্ট কারণ", "প্রাকৃতিক কারণ", "লাভা নির্গত হয়", "নদীর গতিপথ বদলায়", "মেরু অঞ্চলে দেখা যায়"],
+    pairs: [1, 0, 2, 3, 4]
+  },
+  {
+    title: "সেট-৩: সমুদ্রতলের ভূমিরূপ",
+    left: ["মহীসোপান", "মহীঢাল", "গভীর সমুদ্রের সমভূমি", "গভীর সমুদ্রখাত", "শৈলশিরা"],
+    right: ["সমুদ্রতলের সংকীর্ণ দীর্ঘ পর্বতশ্রেণি", "সমুদ্রতীরের অগভীর অংশ", "সমুদ্রের তলদেশের বিস্তীর্ণ সমতল", "মহাসাগরের সবচেয়ে গভীর অংশ", "মহীসোপান থেকে নেমে যাওয়া ঢালু অংশ"],
+    pairs: [1, 4, 2, 3, 0]
+  }
+];
+
+const shortData = [
+  { q: "ভূমিরূপ কাকে বলে?", a: "ভূপৃষ্ঠের বিভিন্ন অঞ্চলের বৈচিত্র্যময় গঠনগত আকৃতি বা রূপকে ভূমিরূপ বলে। শুধু স্থলভাগ নয়, সমুদ্রতলেও বিভিন্ন প্রকার ভূমিরূপ রয়েছে।" },
+  { q: "স্থলভাগের ভূমিরূপকে প্রধানত কয় ভাগে ভাগ করা যায় ও কী কী?", a: "তিন ভাগে — (১) পাহাড়-পর্বত, (২) মালভূমি এবং (৩) সমভূমি।" },
+  { q: "পাহাড় ও পর্বতের মধ্যে মূল পার্থক্য কী?", a: "মূল পার্থক্য উচ্চতায়। পাহাড় পর্বতের চেয়ে কম উঁচু। পর্বতের উচ্চতা সাধারণত সমুদ্রপৃষ্ঠ থেকে ৬০০ মিটার বা তার বেশি হয়।" },
+  { q: "মালভূমিকে 'টেবিলল্যান্ড' বলা হয় কেন?", a: "মালভূমির উপরিভাগ প্রায় টেবিলের মতো সমতল কিংবা সামান্য ঢেউ খেলানো থাকে বলে একে টেবিলল্যান্ড বলা হয়।" },
+  { q: "সমুদ্রতলের ৪টি ভূমিরূপের নাম লেখো।", a: "(১) মহীসোপান, (২) মহীঢাল, (৩) গভীর সমুদ্রের সমভূমি এবং (৪) গভীর সমুদ্রখাত।" },
+  { q: "ভূমিরূপ পরিবর্তনের দুটি প্রাকৃতিক কারণ লেখো।", a: "(১) ভূমিকম্প — খুব অল্প সময়ে আকস্মিকভাবে ভূমিরূপের ব্যাপক পরিবর্তন ঘটাতে পারে। (২) আগ্নেয়গিরির অগ্ন্যুৎপাত — লাভা জমাট বেঁধে নতুন ভূমিরূপ তৈরি করে।" },
+  { q: "ভূমিরূপ পরিবর্তনের দুটি মানবসৃষ্ট কারণ লেখো।", a: "(১) বনভূমি ধ্বংস — মাটির গঠন আলগা হয়, ভূমিক্ষয় ঘটে। (২) অপরিকল্পিত নগরায়ন — নদী ও খাল ভরাট হয়ে ভূমিরূপের পরিবর্তন ঘটে।" },
+  { q: "বালিয়াড়ি কীভাবে তৈরি হয়?", a: "মরু অঞ্চলে তীব্র বায়ুপ্রবাহে বাতাসে বাহিত ধুলাবালি ও বালুকণা দূরে সরে গিয়ে জমা হয়ে দীর্ঘ, উঁচু স্তূপ তৈরি করে — একে বালিয়াড়ি বলে।" },
+  { q: "পরিবেশ সংরক্ষণ কাকে বলে?", a: "পরিবেশকে ক্ষতিগ্রস্ত ও ধ্বংস হওয়া থেকে রক্ষা করে তার প্রাকৃতিক বৈশিষ্ট্য পুনরায় ফিরিয়ে আনার প্রক্রিয়াকে পরিবেশ সংরক্ষণ বলে।" },
+  { q: "ফারাক্কা বাঁধ কীভাবে ভূমিরূপ পরিবর্তন ঘটাচ্ছে?", a: "ফারাক্কা বাঁধ নির্মাণের ফলে নদীর স্বাভাবিক গতিপথ বদলে গেছে। এতে কোথাও ভাঙন সৃষ্টি হচ্ছে, কোথাও চর জেগে উঠছে এবং বাংলাদেশের নদীগুলো নাব্যতা হারিয়েছে।" },
+  { q: "ইটভাটা কীভাবে পরিবেশ ক্ষতি করে?", a: "ইটভাটায় ইট পোড়ানোর কারণে মাটির স্বাভাবিক গঠন-বৈশিষ্ট্য নষ্ট হয়, মাটি ফসল ফলানোর অযোগ্য হয়ে পড়ে এবং ধোঁয়া বায়ুদূষণ ঘটায়।" },
+  { q: "ভূমিক্ষয় রোধ করার একটি প্রধান উপায় কী?", a: "বেশি করে গাছ লাগানো — এতে গাছের শিকড় মাটি ধরে রাখে, মাটির গঠন শক্ত হয় এবং ভূমিক্ষয় রোধ হয়।" }
+];
+
+const longData = [
+  {
+    q: "পৃথিবীর স্থলভাগের ভূমিরূপকে প্রধানত কয় ভাগে ভাগ করা যায়? প্রতিটি সংক্ষেপে ব্যাখ্যা করো।",
+    marks: "৬",
+    a: "পৃথিবীর স্থলভাগের ভূমিরূপকে প্রধানত তিন ভাগে ভাগ করা যায়।\n\n(১) পাহাড়-পর্বত: সমুদ্রপৃষ্ঠ থেকে অনেক উঁচুতে অবস্থিত, খাড়া ঢালবিশিষ্ট ভূমি। পর্বতের উচ্চতা সাধারণত ৬০০ মিটার বা তার বেশি। উদাহরণ: হিমালয় পর্বতমালা। বাংলাদেশে সিলেট, চট্টগ্রাম, বান্দরবানে পাহাড় রয়েছে।\n\n(২) মালভূমি: পর্বতের চেয়ে নিচু কিন্তু সমভূমির চেয়ে উঁচু। উপরিভাগ প্রায় টেবিলের মতো সমতল — তাই একে 'টেবিলল্যান্ড' বলা হয়। বিশ্বের সর্বোচ্চ মালভূমি তিব্বতের মালভূমি।\n\n(৩) সমভূমি: সমুদ্রপৃষ্ঠ থেকে সামান্য উপরে অবস্থিত, বিস্তীর্ণ সমতল অঞ্চল। নদীবাহিত পলিমাটি দিয়ে গঠিত বলে মাটি উর্বর ও কৃষিকাজের জন্য সবচেয়ে উপযোগী। বাংলাদেশের অধিকাংশ অঞ্চলই সমভূমি।"
+  },
+  {
+    q: "সমুদ্রতলের ভূমিরূপ কয় প্রকার ও কী কী? প্রতিটি সংক্ষেপে ব্যাখ্যা করো।",
+    marks: "৬",
+    a: "মহাসাগরের তলদেশে চার প্রকার ভূমিরূপ রয়েছে:\n\n(১) মহীসোপান: সমুদ্রতীরের সাথে সংলগ্ন অগভীর সমুদ্রভাগ।\n\n(২) মহীঢাল: মহীসোপান থেকে গভীর সমুদ্রের দিকে নেমে যাওয়া ঢালু অংশ।\n\n(৩) গভীর সমুদ্রের সমভূমি: সমুদ্রের তলদেশের বিস্তীর্ণ সমতল এলাকা।\n\n(৪) গভীর সমুদ্রখাত: মহাসাগরের সবচেয়ে গভীর গিরিখাত বা অংশ।\n\nএ ছাড়া সমুদ্রপৃষ্ঠের ওপরে জেগে থাকা উঁচু ভূমিকে দ্বীপ এবং সমুদ্রতলের সংকীর্ণ দীর্ঘ উঁচু পর্বতশ্রেণিকে শৈলশিরা বলে।"
+  },
+  {
+    q: "ভূমিরূপ পরিবর্তনের প্রাকৃতিক কারণগুলো ব্যাখ্যা করো।",
+    marks: "৬",
+    a: "ভূমিরূপ পরিবর্তনের প্রাকৃতিক কারণগুলো হলো:\n\n(১) ভূমিকম্প: খুব অল্প সময়ে আকস্মিকভাবে ভূমিরূপের ব্যাপক পরিবর্তন ঘটাতে পারে। উদাহরণ: ২০১৫ সালে নেপালের ভূমিকম্প।\n\n(২) আগ্নেয়গিরির অগ্ন্যুৎপাত: জ্বালামুখ দিয়ে নির্গত তরল লাভা জমাট বেঁধে নতুন ভূমিরূপ তৈরি করে। উদাহরণ: ২০২১ সালে ইন্দোনেশিয়ার জাভা দ্বীপে অগ্ন্যুৎপাত।\n\n(৩) নদীভাঙন: বর্ষাকালে পানির তীব্র স্রোতে নদীতীর ভেঙে যায়, নতুন চর তৈরি হয়।\n\n(৪) বায়ুপ্রবাহ: মরু অঞ্চলে তীব্র বায়ুপ্রবাহে বালিয়াড়ি সৃষ্টি হয়।\n\n(৫) হিমবাহ: মেরু অঞ্চলে বরফের ধীর প্রবাহ ভূমিরূপ বদলে দেয়।\n\n(৬) সুনামি: সাগরের নিচে ভূমিকম্পের ফলে সৃষ্ট বিশাল সামুদ্রিক ঢেউ উপকূলীয় এলাকার ভূমিরূপ ধ্বংস করে।"
+  },
+  {
+    q: "মানবসৃষ্ট কারণে ভূমিরূপ কীভাবে পরিবর্তিত হয়? উদাহরণসহ ব্যাখ্যা করো।",
+    marks: "৬",
+    a: "মানবসৃষ্ট কারণে ভূমিরূপ নিম্নোক্তভাবে পরিবর্তিত হয়:\n\n(১) বনভূমি ধ্বংস: গাছ কাটায় মাটির ক্ষয় হয়, বৃষ্টিপাত কমে, তাপমাত্রা বাড়ে।\n\n(২) পাহাড় ধ্বংস: জুম চাষ ও বসতি স্থাপনে পাহাড় কাটলে ভূমিধস ঘটে।\n\n(৩) নদীতে বাঁধ নির্মাণ: নদীর স্বাভাবিক গতিপথ বদলায়, চর ও ভাঙন সৃষ্টি হয়। উদাহরণ: ফারাক্কা বাঁধের কারণে বাংলাদেশের নদী নাব্যতা হারিয়েছে।\n\n(৪) অপরিকল্পিত নদী খনন ও বালু উত্তোলন: ভাঙন সৃষ্টি হয়।\n\n(৫) অপরিকল্পিত নগরায়ন: নদী ও খাল ভরাট হয়ে ভূমিরূপ বদলায়।\n\n(৬) ইটভাটা: মাটির গুণাগুণ নষ্ট হয়, বায়ুদূষণ ঘটে।\n\n(৭) শিল্প বর্জ্য: পানি ও মাটি দূষিত হয়। উদাহরণ: ঢাকার বুড়িগঙ্গা নদী।\n\n(৮) ভূগর্ভস্থ পানি অতিরিক্ত উত্তোলন: ভূমিধসের ঝুঁকি বাড়ে।"
+  },
+  {
+    q: "ভূমিরূপ পরিবর্তনে পানি ও বায়ুপ্রবাহের প্রভাব ব্যাখ্যা করো।",
+    marks: "৬",
+    a: "পানি ও বায়ুপ্রবাহ ভূমিরূপ পরিবর্তনে গুরুত্বপূর্ণ ভূমিকা রাখে:\n\nপানির প্রভাব:\n• অতিবৃষ্টি, বন্যা ও পাহাড়ি ঢলে পানির তীব্র প্রবাহে ভূমিক্ষয় হয়।\n• নদী ও সমুদ্রে পানির তীব্র স্রোতে ভূপৃষ্ঠ ধীরে ক্ষয়প্রাপ্ত হয়ে নতুন ভূমিরূপ সৃষ্টি করে।\n• বাংলাদেশে বর্ষাকালে পদ্মা-যমুনার ভাঙনে প্রতিবছর অনেক এলাকা নদীগর্ভে বিলীন হয়।\n• সামুদ্রিক জলোচ্ছ্বাস উপকূলীয় ভূমিরূপ ধ্বংস করে।\n\nবায়ুপ্রবাহের প্রভাব:\n• মরু অঞ্চলে তীব্র বায়ুপ্রবাহে ধুলাবালি ও বালুকণা উড়ে দূরে জমা হয়ে বালিয়াড়ি সৃষ্টি করে।\n• বাংলাদেশে পাহাড়ি এলাকায় পাহাড়ি ঢলে ভূমিধস ঘটে।"
+  },
+  {
+    q: "ভূমিরূপ পরিবর্তন রোধ ও পরিবেশ সংরক্ষণের উপায়গুলো লেখো।",
+    marks: "৬",
+    a: "ভূমিরূপ পরিবর্তন রোধ ও পরিবেশ সংরক্ষণের উপায়গুলো হলো:\n\n(১) বেশি করে গাছ লাগানো ও বনভূমি ধ্বংস বন্ধ করা — মাটির গঠন শক্ত হয়, ভূমিক্ষয় রোধ হয়।\n\n(২) তৃণভূমি ও কৃত্রিম জলাধার সৃষ্টি করা — বৃষ্টির পানি ধরে রেখে ভূগর্ভস্থ পানির ব্যবহার কমানো যায়।\n\n(৩) পরিকল্পিত নগরায়ন নিশ্চিত করা — পাহাড়, নদী বা জলাভূমি ধ্বংস না করে নগর গড়ে তোলা।\n\n(৪) অপরিকল্পিত বাঁধ, নদী খনন ও বালু উত্তোলন বন্ধ করা — নদীর স্বাভাবিক গতিপথ ঠিক রাখা।\n\n(৫) শিল্প বর্জ্যের সঠিক ব্যবস্থাপনা — নদী ও মাটি দূষণ রোধ।\n\n(৬) সচেতনতামূলক প্রচারণা — সংবাদপত্র, টিভি, সামাজিক মাধ্যম ও বিদ্যালয়ে পোস্টারের মাধ্যমে মানুষকে সচেতন করা।"
+  },
+  {
+    q: "বাংলাদেশের ভূমিরূপ সম্পর্কে যা জানো লেখো।",
+    marks: "৬",
+    a: "বাংলাদেশের ভূমিরূপ:\n\nবাংলাদেশের অধিকাংশ অঞ্চলই সমভূমি দ্বারা গঠিত। নদীবাহিত পলিমাটি দিয়ে গঠিত বলে এখানকার মাটি অত্যন্ত উর্বর ও কৃষিকাজের জন্য উপযোগী।\n\nপাহাড়ি এলাকা: সিলেট, চট্টগ্রাম, পার্বত্য চট্টগ্রাম, খাগড়াছড়ি, বান্দরবান, রাঙ্গামাটি ও কুমিল্লায় পাহাড়ি ভূমি রয়েছে। এ ছাড়া বগুড়া, দিনাজপুর, রাজশাহী, রংপুর, টাঙ্গাইল ও ময়মনসিংহেও পাহাড় দেখা যায়।\n\nলক্ষণীয়: বাংলাদেশে কোনো 'পর্বত' নেই (উচ্চতা ৬০০ মিটারের কম) এবং কোনো 'মালভূমি'-ও নেই। বাংলাদেশে শুধু সমভূমি ও পাহাড় ভূমিরূপ পাওয়া যায়।\n\nবাংলাদেশে নদীভাঙন একটি বড় সমস্যা — পদ্মা-যমুনার ভাঙনে প্রতিবছর অনেক এলাকা নদীগর্ভে বিলীন হয়।"
+  },
+  {
+    q: "সুনামি কী? সুনামির কারণ ও পরিবেশের ওপর প্রভাব ব্যাখ্যা করো।",
+    marks: "৬",
+    a: "সুনামি একটি ভয়ংকর প্রাকৃতিক দুর্যোগ।\n\nসুনামির সংজ্ঞা: সাধারণত সাগরের নিচে ভূমিকম্প বা আগ্নেয়গিরির অগ্ন্যুৎপাতের কারণে সাগরতলের ভূমির স্থানচ্যুতি বা ভাঙন ঘটে — ফলে সাগরের পানি স্বাভাবিক ঢেউয়ের চেয়ে অনেক বেশি ফুলে-ফেঁপে উপকূলীয় এলাকায় আছড়ে পড়ে। একেই সুনামি বলে।\n\nসুনামির দুটি প্রধান কারণ:\n(১) সাগরের নিচে ভূমিকম্প\n(২) সাগরতলে আগ্নেয়গিরির অগ্ন্যুৎপাত\n\nপরিবেশের ওপর প্রভাব:\n• আকস্মিক ভয়ংকর জলোচ্ছ্বাস ও বন্যা সৃষ্টি হয়।\n• সেই অঞ্চলের ঘরবাড়ি, রাস্তাঘাট, জনবসতি ও প্রাকৃতিক পরিবেশ পুরোপুরি ধ্বংস হয়ে যায়।\n• ভূপৃষ্ঠের ভূমিরূপেরও পরিবর্তন হতে পারে।"
+  }
+];
+
+// ===== STATE =====
+let mcqAnswers = new Array(mcqData.length).fill(null);
+let fillAnswers = new Array(fillData.length).fill('');
+let mcqDone = 0;
+
+// ===== RENDER MCQ =====
+function renderMCQ() {
+  const c = document.getElementById('mcq-container');
+  c.innerHTML = '';
+  const labels = ['ক', 'খ', 'গ', 'ঘ'];
+  mcqData.forEach((q, qi) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = `mcq-card-${qi}`;
+    let optsHTML = q.opts.map((o, oi) =>
+      `<button class="opt-btn" id="opt-${qi}-${oi}" onclick="selectOpt(${qi},${oi})">
+        <span class="opt-label">${labels[oi]}</span><span>${o}</span>
+      </button>`
+    ).join('');
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-num">${qi+1}</div>
+        <div class="q-text">${q.q}</div>
+      </div>
+      <div class="options">${optsHTML}</div>
+      <div class="feedback" id="fb-${qi}"></div>
+    `;
+    c.appendChild(card);
+  });
+}
+
+function selectOpt(qi, oi) {
+  if (mcqAnswers[qi] !== null) return;
+  mcqAnswers[qi] = oi;
+  mcqDone++;
+
+  const correct = mcqData[qi].ans;
+  const fb = document.getElementById(`fb-${qi}`);
+  const labels = ['ক', 'খ', 'গ', 'ঘ'];
+
+  for (let i = 0; i < mcqData[qi].opts.length; i++) {
+    const btn = document.getElementById(`opt-${qi}-${i}`);
+    btn.disabled = true;
+    if (i === correct) btn.classList.add('correct');
+    else if (i === oi && oi !== correct) btn.classList.add('wrong');
+  }
+
+  if (oi === correct) {
+    fb.className = 'feedback show ok';
+    fb.innerHTML = '✅ সঠিক উত্তর! চমৎকার!';
+  } else {
+    fb.className = 'feedback show err';
+    fb.innerHTML = `❌ ভুল! সঠিক উত্তর: ${labels[correct]}) ${mcqData[qi].opts[correct]}`;
+  }
+
+  const prog = (mcqDone / mcqData.length) * 100;
+  document.getElementById('mcq-prog').style.width = prog + '%';
+  document.getElementById('mcq-prog-label').textContent = `${mcqDone}/${mcqData.length} উত্তর দেওয়া হয়েছে`;
+
+  updateScores();
+}
+
+function submitMCQ() {
+  const correct = mcqAnswers.filter((a, i) => a === mcqData[i].ans).length;
+  const pct = Math.round((correct / mcqData.length) * 100);
+  let emoji = pct >= 80 ? '🏆' : pct >= 60 ? '😊' : pct >= 40 ? '😐' : '😔';
+  let msg = pct >= 80 ? 'অসাধারণ! তুমি ভূমিরূপের এক্সপার্ট!' : pct >= 60 ? 'বেশ ভালো! আরও একটু পড়লেই পারফেক্ট!' : 'আরও পড়ো, তুমি পারবে!';
+
+  const div = document.getElementById('mcq-result');
+  div.style.display = 'block';
+  div.innerHTML = `
+    <div class="result-panel">
+      <div class="result-emoji">${emoji}</div>
+      <div class="result-score">${correct}/${mcqData.length}</div>
+      <div class="result-label">${msg}</div>
+      <div class="result-bar"><div class="result-fill" id="res-fill" style="width:0%"></div></div>
+      <button class="restart-btn" onclick="restartMCQ()">🔄 আবার চেষ্টা করো</button>
+    </div>
+  `;
+  setTimeout(() => { document.getElementById('res-fill').style.width = pct + '%'; }, 100);
+  document.getElementById('mcq-submit').disabled = true;
+  updateScores();
+}
+
+function restartMCQ() {
+  mcqAnswers = new Array(mcqData.length).fill(null);
+  mcqDone = 0;
+  document.getElementById('mcq-result').style.display = 'none';
+  document.getElementById('mcq-submit').disabled = false;
+  document.getElementById('mcq-prog').style.width = '0%';
+  document.getElementById('mcq-prog-label').textContent = '০/৩৫ উত্তর দেওয়া হয়েছে';
+  renderMCQ();
+  updateScores();
+}
+
+// ===== RENDER FILL =====
+function renderFill() {
+  const c = document.getElementById('fill-container');
+  c.innerHTML = '';
+  fillData.forEach((f, fi) => {
+    const parts = f.sentence.split('_____');
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-num">${fi+1}</div>
+        <div class="q-text">শূন্যস্থান পূরণ করো</div>
+      </div>
+      <div class="fill-body">
+        <div class="fill-sentence">
+          ${parts[0]}<input class="blank-input" id="fill-${fi}" type="text" placeholder="উত্তর লেখো" />${parts[1]||''}
+        </div>
+        <button class="check-btn" onclick="checkFill(${fi})">✔ যাচাই করো</button>
+        <div class="feedback" id="fill-fb-${fi}"></div>
+      </div>
+    `;
+    c.appendChild(card);
+  });
+}
+
+function checkFill(fi) {
+  const inp = document.getElementById(`fill-${fi}`);
+  const fb = document.getElementById(`fill-fb-${fi}`);
+  const val = inp.value.trim();
+  if (!val) return;
+  const correct = fillData[fi].ans;
+  const isOk = val === correct || val.includes(correct.split(' ')[0]);
+  inp.disabled = true;
+  inp.className = 'blank-input ' + (isOk ? 'correct' : 'wrong');
+  if (isOk) {
+    fb.className = 'feedback show ok';
+    fb.innerHTML = '✅ সঠিক!';
+  } else {
+    fb.className = 'feedback show err';
+    fb.innerHTML = `❌ সঠিক উত্তর: <strong>${correct}</strong>`;
+    inp.value = correct;
+  }
+  updateScores();
+}
+
+function submitFill() {
+  let correct = 0;
+  fillData.forEach((f, fi) => {
+    const inp = document.getElementById(`fill-${fi}`);
+    if (inp && !inp.disabled) checkFill(fi);
+    if (inp && inp.classList.contains('correct')) correct++;
+  });
+  const pct = Math.round((correct / fillData.length) * 100);
+  const div = document.getElementById('fill-result');
+  div.style.display = 'block';
+  div.innerHTML = `
+    <div class="result-panel">
+      <div class="result-emoji">${pct >= 80 ? '🌟' : '📝'}</div>
+      <div class="result-score">${correct}/${fillData.length}</div>
+      <div class="result-label">শূন্যস্থানে তোমার স্কোর</div>
+    </div>
+  `;
+}
+
+// ===== RENDER MATCHING =====
+function renderMatch() {
+  const c = document.getElementById('match-container');
+  c.innerHTML = '';
+  matchData.forEach((set, si) => {
+    let selectedLeft = null;
+    let matched = new Set();
+
+    const div = document.createElement('div');
+    div.className = 'q-card';
+    div.style.marginBottom = '20px';
+
+    const shuffledRight = [...set.right];
+    // shuffle right side
+    for (let i = shuffledRight.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffledRight[i], shuffledRight[j]] = [shuffledRight[j], shuffledRight[i]];
+    }
+
+    div.innerHTML = `
+      <div class="q-header">
+        <div class="q-num">${si+1}</div>
+        <div class="q-text">${set.title}</div>
+      </div>
+      <div class="match-body">
+        <div class="match-grid">
+          <div class="match-left">
+            <div class="match-col-label">বাম পাশ</div>
+            ${set.left.map((l, li) => `<div class="match-item" id="ml-${si}-${li}" onclick="clickLeft(${si},${li})">${l}</div>`).join('')}
+          </div>
+          <div class="match-right">
+            <div class="match-col-label">ডান পাশ</div>
+            ${shuffledRight.map((r, ri) => `<div class="match-item" id="mr-${si}-${ri}" data-text="${r}" onclick="clickRight(${si},${ri},'${r.replace(/'/g,"\\'")}',this)">${r}</div>`).join('')}
+          </div>
+        </div>
+        <div class="feedback" id="match-fb-${si}"></div>
+      </div>
+    `;
+    c.appendChild(div);
+  });
+}
+
+let matchState = matchData.map(() => ({ selLeft: null, done: {} }));
+
+function clickLeft(si, li) {
+  if (matchState[si].done[li]) return;
+  document.querySelectorAll(`[id^="ml-${si}-"]`).forEach(el => {
+    if (!el.classList.contains('matched-ok')) el.classList.remove('selected');
+  });
+  matchState[si].selLeft = li;
+  document.getElementById(`ml-${si}-${li}`).classList.add('selected');
+}
+
+function clickRight(si, ri, text, el) {
+  const li = matchState[si].selLeft;
+  if (li === null) return;
+  if (el.classList.contains('matched-ok')) return;
+
+  const correctRightText = matchData[si].right[matchData[si].pairs[li]];
+  const leftEl = document.getElementById(`ml-${si}-${li}`);
+  leftEl.classList.remove('selected');
+
+  if (text === correctRightText) {
+    leftEl.classList.add('matched-ok');
+    el.classList.add('matched-ok');
+    matchState[si].done[li] = true;
+    matchState[si].selLeft = null;
+
+    const total = matchData[si].left.length;
+    const doneCount = Object.keys(matchState[si].done).length;
+    if (doneCount === total) {
+      const fb = document.getElementById(`match-fb-${si}`);
+      fb.className = 'feedback show ok';
+      fb.innerHTML = '🎉 সব মিলে গেছে! অসাধারণ!';
+    }
+  } else {
+    el.classList.add('matched-err');
+    setTimeout(() => el.classList.remove('matched-err'), 800);
+  }
+}
+
+// ===== RENDER SHORT =====
+function renderShort() {
+  const c = document.getElementById('short-container');
+  c.innerHTML = '';
+  shortData.forEach((s, si) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-num">${si+1}</div>
+        <div class="q-text">${s.q}</div>
+      </div>
+      <div class="short-body">
+        <textarea class="short-input" placeholder="এখানে তোমার উত্তর লেখো..."></textarea>
+        <br>
+        <button class="reveal-btn" onclick="revealShort(${si})">📖 মডেল উত্তর দেখো</button>
+        <div class="model-ans" id="short-ans-${si}">
+          <div class="ans-label">✅ মডেল উত্তর:</div>
+          ${s.a}
+        </div>
+      </div>
+    `;
+    c.appendChild(card);
+  });
+}
+
+function revealShort(si) {
+  const el = document.getElementById(`short-ans-${si}`);
+  el.classList.toggle('show');
+}
+
+// ===== RENDER LONG =====
+function renderLong() {
+  const c = document.getElementById('long-container');
+  c.innerHTML = '';
+  longData.forEach((l, li) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-num">${li+1}</div>
+        <div class="q-text">${l.q}</div>
+      </div>
+      <div class="short-body">
+        <div style="font-size:12px;color:#888;margin-bottom:8px;">পূর্ণমান: ${l.marks} নম্বর</div>
+        <textarea class="short-input" style="min-height:100px" placeholder="এখানে তোমার উত্তর লেখো..."></textarea>
+        <br>
+        <button class="reveal-btn" onclick="revealLong(${li})">📖 মডেল উত্তর দেখো</button>
+        <div class="model-ans" id="long-ans-${li}">
+          <div class="ans-label">✅ মডেল উত্তর (${l.marks} নম্বর):</div>
+          <div style="white-space:pre-line">${l.a}</div>
+        </div>
+      </div>
+    `;
+    c.appendChild(card);
+  });
+}
+
+function revealLong(li) {
+  const el = document.getElementById(`long-ans-${li}`);
+  el.classList.toggle('show');
+}
+
+// ===== SCORE =====
+function updateScores() {
+  const mcqCorrect = mcqAnswers.filter((a, i) => a !== null && a === mcqData[i].ans).length;
+  document.getElementById('mcq-score-chip').textContent = `MCQ: ${mcqCorrect}/${mcqData.length}`;
+
+  let fillCorrect = 0;
+  fillData.forEach((f, fi) => {
+    const inp = document.getElementById(`fill-${fi}`);
+    if (inp && inp.classList.contains('correct')) fillCorrect++;
+  });
+  document.getElementById('fill-score-chip').textContent = `শূন্যস্থান: ${fillCorrect}/${fillData.length}`;
+
+  const total = mcqCorrect + fillCorrect;
+  document.getElementById('total-chip').textContent = `মোট: ${total} পয়েন্ট`;
+}
+
+// ===== TABS =====
+function showTab(tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`sec-${tab}`).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ===== INIT =====
+renderMCQ();
+renderFill();
+renderMatch();
+renderShort();
+renderLong();
+</script>
+</body>
+</html>
