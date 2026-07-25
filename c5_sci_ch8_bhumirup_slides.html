@@ -1,0 +1,426 @@
+The following image can be moved on the page using keyboard controls (left, right, up, down)
+c5_sci_ch8_bhumirup_slides.html
+1
+100%
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASR Academy | অধ্যায় ৮: ভূমিরূপ | Teaching Slides</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --green: #1a7a2e;
+    --green-dark: #0f5c20;
+    --green-light: #e8f5eb;
+    --accent: #f5a623;
+    --accent-dark: #c8881a;
+    --bg: #0f5c20;
+    --white: #ffffff;
+    --text: #1a2e1e;
+    --text-light: #4a6250;
+    --border: #b8dbc0;
+    --shadow: 0 10px 40px rgba(0,0,0,0.25);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body {
+    width:100%; height:100%; overflow:hidden;
+    font-family:'Hind Siliguri','SolaimanLipi',sans-serif;
+    background: radial-gradient(circle at 30% 20%, #146b28 0%, #0a3d16 100%);
+  }
+
+  /* STAGE = the 1920x1080-ratio recording frame */
+  .stage {
+    position:relative;
+    width:100vw; height:100vh;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .frame {
+    position:relative;
+    width:min(100vw, 177.77vh);
+    height:min(100vh, 56.25vw);
+    background: var(--green-light);
+    box-shadow: var(--shadow);
+    overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+
+  /* HEADER */
+  .header {
+    background:
+      repeating-radial-gradient(circle at 15% 20%, rgba(212,175,55,0.06) 0 2px, transparent 2px 40px),
+      repeating-radial-gradient(circle at 85% 80%, rgba(212,175,55,0.05) 0 2px, transparent 2px 46px),
+      linear-gradient(135deg, #0a3d16 0%, var(--green-dark) 50%, var(--green) 100%);
+    color:white; padding:14px 28px 10px; position:relative; flex-shrink:0;
+    border-bottom: 3px solid var(--accent);
+  }
+  .brand-row { display:flex; align-items:center; justify-content:space-between; gap:14px; }
+  .brand-logo-wrap { display:flex; flex-direction:column; align-items:center; gap:3px; width:96px; flex-shrink:0; }
+  .brand-logo {
+    width:58px; height:58px; border-radius:50%; border:2.5px solid var(--accent);
+    background:white; display:flex; align-items:center; justify-content:center;
+    overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,.35);
+  }
+  .brand-logo img { width:100%; height:100%; object-fit:cover; }
+  .brand-director { font-size:9px; font-weight:600; opacity:.9; text-align:center; }
+  .brand-center { flex:1; text-align:center; }
+  .brand-bismillah { font-size:12px; opacity:.9; }
+  .brand-name { font-size:25px; font-weight:800; letter-spacing:1px; color:var(--accent);
+    text-shadow: 0 1px 0 rgba(0,0,0,.3); }
+  .brand-tagline { font-size:11px; opacity:.9; }
+  .brand-hadith {
+    width:190px; font-size:10px; font-weight:600; line-height:1.4; text-align:right; opacity:.95; flex-shrink:0;
+    border-right:2px solid var(--accent); padding-right:8px;
+  }
+  .brand-hadith .hadith-src { display:block; font-size:8.5px; font-weight:500; opacity:.75; margin-top:2px; }
+  .chapter-strip {
+    margin-top:8px; text-align:center; font-size:14px; font-weight:700; color:var(--green-dark);
+    background: linear-gradient(90deg, var(--accent-dark), var(--accent), var(--accent-dark));
+    border-radius:20px; padding:5px 18px; display:inline-block;
+    box-shadow:0 2px 8px rgba(0,0,0,.3);
+  }
+  .chapter-strip-wrap { text-align:center; }
+
+  /* SLIDE AREA */
+  .slide-area { flex:1; position:relative; overflow:hidden; }
+  .slide {
+    position:absolute; inset:0; display:none;
+    flex-direction:column; align-items:center; justify-content:center;
+    padding:20px 50px; text-align:center; gap:10px;
+  }
+  .slide.active { display:flex; animation:fadeIn .35s ease; }
+  @keyframes fadeIn { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+
+  .slide h2 { font-size:34px; color:var(--green-dark); font-weight:800; }
+  .slide h2::before, .slide h2::after { content:'✦'; color:var(--accent-dark); font-size:20px; margin:0 10px; vertical-align:middle; }
+  .slide .sub { font-size:16px; color:var(--text-light); font-weight:600; margin-top:-4px; }
+  .slide .divider { width:70px; height:4px; background:var(--accent); border-radius:4px; margin:2px 0 6px; }
+  .slide .body-text { font-size:17px; color:var(--text); max-width:760px; line-height:1.6; }
+  .slide .illus {
+    max-width:640px; width:90%; background:#ffffff;
+    border:3px solid var(--accent); border-radius:18px; padding:16px;
+    box-shadow:0 8px 26px rgba(15,92,32,.22);
+  }
+
+  .badge {
+    position:absolute; top:14px; left:14px;
+    background:linear-gradient(135deg, var(--accent-dark), var(--accent));
+    color:var(--green-dark);
+    font-weight:800; font-size:13px; padding:5px 16px; border-radius:20px;
+    box-shadow:0 3px 8px rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.5);
+  }
+
+  /* FOOTER / NAV */
+  .footer {
+    flex-shrink:0; background:white; border-top:2px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between; padding:8px 24px;
+  }
+  .footer-brand { font-size:11px; color:var(--text-light); font-weight:600; }
+  .nav-controls { display:flex; align-items:center; gap:14px; }
+  .nav-btn {
+    background:var(--green-dark); color:white; border:none; border-radius:8px;
+    padding:8px 18px; font-family:inherit; font-weight:700; font-size:14px; cursor:pointer;
+  }
+  .nav-btn:disabled { opacity:.35; cursor:default; }
+  .nav-btn:hover:not(:disabled) { background:var(--green); }
+  .progress-label { font-size:12px; color:var(--text-light); font-weight:600; min-width:60px; text-align:center; }
+  .progress-bar { width:160px; height:6px; background:var(--border); border-radius:4px; overflow:hidden; }
+  .progress-fill { height:100%; background:var(--accent); transition:width .3s; }
+
+  /* SVG helper classes */
+  .land { fill:#c9a15a; }
+  .grass { fill:#3a9a4a; }
+  .darkgrass { fill:#237a34; }
+  .rock { fill:#8a7460; }
+  .snow { fill:#ffffff; }
+  .water { fill:#3d8fd6; }
+  .waterdeep { fill:#1b5fa8; }
+  .waterdeepest { fill:#0d3a6e; }
+  .lbl { font-family:'Hind Siliguri',sans-serif; font-weight:700; fill:var(--green-dark); font-size:15px; }
+  .lbl2 { font-family:'Hind Siliguri',sans-serif; font-weight:600; fill:#fff; font-size:13px; }
+
+  @media (max-width:480px){
+    .brand-hadith{ display:none; }
+    .brand-logo-wrap{ width:50px; }
+    .brand-name{ font-size:18px; }
+    .slide h2{ font-size:24px; }
+    .slide .body-text{ font-size:14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+<div class="frame" id="frame">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="brand-row">
+      <div class="brand-logo-wrap">
+        <div class="brand-logo"><div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#0f5c20;color:#f5a623;font-weight:800;font-size:11px;">ASR</div></div>
+        <div class="brand-director">Founder: Abdus Salam</div>
+      </div>
+      <div class="brand-center">
+        <div class="brand-bismillah">বিসমিল্লাহির রাহমানির রাহিম</div>
+        <div class="brand-name">ASR ACADEMY</div>
+        <div class="brand-tagline">দুনিয়া ও আখেরাতের কল্যাণে, আদর্শ শিক্ষার সন্ধানে</div>
+      </div>
+      <div class="brand-hadith" id="hadithBox">"জ্ঞান অর্জন করা প্রত্যেক মুসলিমের উপর ফরজ" — রাসূলুল্লাহ (সা.)
+        <span class="hadith-src">— সুনান ইবনু মাজাহ, হাদিস ২২৪</span>
+      </div>
+    </div>
+    <div class="chapter-strip-wrap">
+      <div class="chapter-strip">পঞ্চম শ্রেণি | প্রাথমিক বিজ্ঞান | অধ্যায় ৮: ভূমিরূপ</div>
+    </div>
+  </div>
+
+  <!-- SLIDES -->
+  <div class="slide-area" id="slideArea">
+
+    <div class="slide active">
+      <div class="badge">০১</div>
+      <h2>আজকের ক্লাসে স্বাগতম 🌿</h2>
+      <div class="divider"></div>
+      <p class="body-text">আসসালামু আলাইকুম। এ এস আর একাডেমির পক্ষ থেকে তোমাদের সবাইকে স্বাগতম। আমি আব্দুস সালাম — আজ আলোচনা করব <b>পঞ্চম শ্রেণির প্রাথমিক বিজ্ঞান, অধ্যায় ৮: ভূমিরূপ</b> নিয়ে। এই ভিডিওটি ভালোভাবে বুঝলে প্রান্তিক মূল্যায়ন ও বৃত্তি পরীক্ষা — দুটোরই চমৎকার প্রস্তুতি হয়ে যাবে।</p>
+    </div>
+
+    <div class="slide">
+      <div class="badge">০২</div>
+      <h2>ভূমি কী?</h2>
+      <div class="divider"></div>
+      <svg class="illus" viewBox="0 0 500 220">
+        <rect x="0" y="140" width="500" height="80" class="grass"/>
+        <rect x="0" y="0" width="500" height="140" fill="#bfe3ff"/>
+        <circle cx="420" cy="45" r="24" fill="#ffd35c"/>
+        <path d="M0 160 Q125 130 250 160 T500 155 V220 H0 Z" class="darkgrass"/>
+      </svg>
+      <p class="body-text">পৃথিবীর বাইরের যে কঠিন ও শুষ্ক আবরণে আমরা বসবাস করি, চাষাবাদ করি — একেই বলে <b>ভূমি</b>।</p>
+    </div>
+
+    <div class="slide">
+      <div class="badge">০৩</div>
+      <h2>রূপ ও ভূমিরূপ</h2>
+      <div class="divider"></div>
+      <p class="body-text"><b>রূপ</b> মানে চেহারা বা আকৃতি — প্রতিটি মানুষের যেমন একটি চেহারা আছে, পৃথিবীরও একটি রূপ আছে। ভূমির এই বৈচিত্র্যময় গঠনগত আকৃতিকেই বলা হয় <b>ভূমিরূপ</b> — কোথাও উঁচু, কোথাও নিচু, কোথাও সমতল।</p>
+    </div>
+
+    <div class="slide" id="slide-cross">
+      <div class="badge">০৪</div>
+      <h2>ভূমিরূপের সম্পূর্ণ চিত্র</h2>
+      <div class="divider"></div>
+      <svg class="illus" viewBox="0 0 720 300" id="crossSvg">
+        <rect x="0" y="0" width="720" height="300" fill="#bfe3ff"/>
+        <polygon points="60,220 120,80 180,220" class="rock"/>
+        <polygon points="105,110 120,80 135,110" class="snow"/>
+        <path d="M170,220 Q230,140 290,220 Z" class="darkgrass"/>
+        <polygon points="300,220 330,150 420,150 450,220" fill="#b98a4d"/>
+        <rect x="330" y="150" width="90" height="10" class="darkgrass"/>
+        <rect x="450" y="200" width="120" height="20" class="grass"/>
+        <line x1="0" y1="220" x2="720" y2="220" stroke="#0d3a6e" stroke-width="2" stroke-dasharray="4 3"/>
+        <rect x="570" y="220" width="60" height="18" class="water"/>
+        <polygon points="630,220 690,260 630,260" class="waterdeep"/>
+        <rect x="630" y="260" width="90" height="20" class="waterdeep"/>
+        <polygon points="690,280 720,300 660,300" class="waterdeepest"/>
+        <rect x="450" y="220" width="270" height="80" fill="#3d8fd6" opacity="0.55"/>
+        <text x="120" y="75" class="lbl" text-anchor="middle" font-size="12">পর্বত</text>
+        <text x="230" y="135" class="lbl" text-anchor="middle" font-size="12">পাহাড়</text>
+        <text x="375" y="140" class="lbl" text-anchor="middle" font-size="12">মালভূমি</text>
+        <text x="510" y="195" class="lbl" text-anchor="middle" font-size="12">সমভূমি</text>
+        <text x="600" y="215" class="lbl2" text-anchor="middle" font-size="9">মহীসোপান</text>
+        <text x="655" y="245" class="lbl2" text-anchor="middle" font-size="9">মহীঢাল</text>
+        <text x="675" y="272" class="lbl2" text-anchor="middle" font-size="9">গভীর সমতল</text>
+        <text x="685" y="295" class="lbl2" text-anchor="start" font-size="9">সমুদ্রখাত</text>
+      </svg>
+      <p class="body-text" style="font-size:14px">পর্বতের চূড়া থেকে শুরু করে সমুদ্রের গভীরতম খাত পর্যন্ত — চলো ধাপে ধাপে প্রতিটি অংশ চিনে নিই।</p>
+    </div>
+
+    <div class="slide">
+      <div class="badge">০৫</div>
+      <h2>পর্বত (Mountain)</h2>
+      <div class="divider"></div>
+      <svg class="illus" viewBox="0 0 400 220">
+        <rect x="0" y="0" width="400" height="220" fill="#bfe3ff"/>
+        <polygon points="60,200 200,40 340,200" class="rock"/>
+        <polygon points="160,90 200,40 240,90" class="snow"/>
+        <polygon points="140,130 200,60 260,130" class="rock" opacity="0.5"/>
+      </svg>
+      <p class="body-text">সমুদ্রপৃষ্ঠ থেকে <b>৬০০ মিটার বা তার বেশি</b> উঁচু, খাড়া ঢালবিশিষ্ট ও বহুদূর বিস্তৃত ভূমিকে পর্বত বলে। উদাহরণ: <b>হিমালয় পর্বতমালা</b>।</p>
+    </div>
+
+    <div class="slide">
+      <div class="badge">০৬</div>
+      <h2>পাহাড় (Hill)</h2>
+      <div class="divider"></div>
+      <svg class="illus" viewBox="0 0 400 220">
+        <rect x="0" y="0" width="400" height="220" fill="#bfe3ff"/>
+        <path d="M40,200 Q200,60 360,200 Z" class="darkgrass"/>
+        <circle cx="130" cy="175" r="14" class="grass"/>
+        <circle cx="270" cy="170" r="16" class="grass"/>
+        <circle cx="200" cy="185" r="12" class="grass"/>
+      </svg>
+      <p class="body-text">পাহাড় পর্বতের চেয়ে কিছুটা কম উঁচু, গোলাকৃতির ঢাল ও প্রচুর গাছপালাযুক্ত। বাংলাদেশে <b>সিলেট, চট্টগ্রাম, পার্বত্য চট্টগ্রাম, খাগড়াছড়ি, বান্দরবান, রাঙ্গামাটি, কুমিল্লা</b> ছাড়াও <b>বগুড়া, দিনাজপুর, রাজশাহী, রংপুর, টাঙ্গাইল ও ময়মনসিংহে</b>ও পাহাড় দেখা যায়।</p>
+    </div>
+
+    <div class="slide">
+      <div class="badge">০৭</div>
+      <h2>মালভূমি (Plateau)</h2>
+      <div class="divider"></div>
+      <svg class="illus" viewBox="0 0 400 220">
+        <rect x="0" y="0" width="400" height="220" fill="#bfe3ff"/>
+        <polygon points="80,200 140,110 260,110 320,200" fill="#b98a4d"/>
+        <rect x="140" y="100" width="120" height="12" class="darkgrass"/>
+      </svg>
+      <p class="body-text">পর্বত থেকে নিচু কিন্তু সমভূমি থেকে উঁচু, উপরিভাগ প্রায় সমতল — টেবিলের মতো দেখতে বলে একে <b>'টেবিলল্যান্ড'</b>ও বলা হয়। বিশ্বের সবচেয়ে উঁচু মালভূমি: <b>তিব্বতের মালভূমি</b>।</p>
+    </div>
+
+    <div class="slide">
+      <div class="badge">০৮</div>
+      <h2>সমভূমি (Plain)</h2>
+      <div class="divider"></div>
+      <svg class="illus" viewBox="0 0 400 220">
+        <rect x="0" y="0" width="400" height="220" fill="#bfe3ff"/>
+        <rect x="0" y="160" width="400" height="60" class="grass"/>
+        <path d="M0,160 Q100,150 200,160 T400,158" fill="none" stroke="#3d8fd6" stroke-width="6"/>
+        <rect x="60" y="175" width="30" height="14" fill="#e0c34c"/>
+        <rect x="150" y="180" width="30" height="10" fill="#e0c34c"/>
+        <rect x="260" y="178" width="30" height="12" fill="#e0c34c"/>
+      </svg>
+      <p class="body-text">সমুদ্রপৃষ্ঠ থেকে সামান্য উঁচু, বিস্তীর্ণ সমতল অঞ্চল — নদীবাহিত পলিমাটিতে গঠিত বলে মাটি উর্বর, কৃষিকাজের জন্য সবচেয়ে উপযোগী। <b>বাংলাদেশের অধিকাংশ অঞ্চলই সমভূমি।</b></p>
+    </div>
+
+    <div class="slide" data-ocean="shelf">
+      <div class="badge">০৯</div>
+      <h2>মহীসোপান (Continental Shelf)</h2>
+      <div class="divider"></div>
+      <svg class="illus" viewBox="0 0 400 200">
+        <rect x="0" y="0" width="400" height="200" fill="#bfe3ff"/>
+        <rect x="0" y="0" width="400" height="60" fill="#8fbf6f"/>
+        <line x1="0" y1="60" x2="400" y2="60" stroke="#0d3a6e" stroke-width="2" stroke-dasharray="4 3"/>
+        <rect x="0" y="60" width="400" height="50" class="water"/>
+        <polygon points="0,110 400,110 400,200 0,200" class="waterdeep"/>
+      </svg>
+      <p class="body-text">সমুদ্রতীরের সংলগ্ন <b>অগভীর</b> সমুদ্রভাগ, মহাদেশের একদম কাছেই অবস্থিত।</p>
+    </div>
+
+    <div class="slide" data-ocean="slope">
+      <div class="badge">১০</div>
+      <h2>মহীঢাল (Continental Slope)</h2>
+      <div class="divider"></div>
+      <svg class="illus" viewBox="0 0 400 200">
+        <rect x="0" y="0" width="400" height="200" fill="#bfe3ff"/>
+        <rect x="0" y="0" width="150" height="70" fill="#8fbf6f"/>
+        <rect x="0" y="70" width="150" height="30" class="water"/>
+        <polygon points="150,100 350,170 150,170" class="waterdeep"/>
+        <rect x="0" y="100" width="150" height="100" class="waterdeep"/>
+        <rect x="350" y="130" width="50" height="70" class="waterdeepest"/>
+      </svg>
+      <p class="body-text">মহীসোপান থেকে গভীর সমুদ্রের দিকে <b>ঢালু হয়ে নেমে যাওয়া</b> অংশ।</p>
+    </div>
+
+    <div class="slide" data-ocean="abyssal">
+      <div class="badge">১১</div>
+      <h2>গভীর সমুদ্রের সমভূমি (Abyssal Plain)</h2>
+      <div class="divider"></div>
+      <svg class="illus" viewBox="0 0 400 200">
+        <rect x="0" y="0" width="400" height="200" fill="#bfe3ff"/>
+        <rect x="0" y="0" width="400" height="40" class="water"/>
+        <rect x="0" y="40" width="400" height="160" class="waterdeep"/>
+        <rect x="60" y="120" width="280" height="40" class="waterdeepest" opacity="0.6"/>
+      </svg>
+      <p class="body-text">সমুদ্রের তলদেশের <b>বিস্তীর্ণ সমতল</b> এলাকা।</p>
+    </div>
+
+    <div class="slide" data-ocean="trench">
+      <div class="badge">১২</div>
+      <h2>গভীর সমুদ্রখাত (Ocean Trench)</h2>
+      <div class="divider"></div>
+      <svg class="illus" viewBox="0 0 400 200">
+        <rect x="0" y="0" width="400" height="200" fill="#bfe3ff"/>
+        <rect x="0" y="0" width="400" height="40" class="water"/>
+        <rect x="0" y="40" width="400" height="70" class="waterdeep"/>
+        <polygon points="130,110 200,190 270,110" class="waterdeepest"/>
+        <rect x="0" y="110" width="400" height="90" class="waterdeep"/>
+        <polygon points="130,110 200,190 270,110" class="waterdeepest"/>
+      </svg>
+      <p class="body-text">মহাসাগরের সবচেয়ে <b>গভীর গিরিখাত</b> বা অংশ।</p>
+    </div>
+
+    <div class="slide">
+      <div class="badge">১৩</div>
+      <h2>দ্বীপ ও শৈলশিরা</h2>
+      <div class="divider"></div>
+      <svg class="illus" viewBox="0 0 400 200">
+        <rect x="0" y="0" width="400" height="200" fill="#bfe3ff"/>
+        <rect x="0" y="90" width="400" height="110" class="water"/>
+        <polygon points="150,90 175,50 200,90" class="darkgrass"/>
+        <polygon points="0,140 400,140 400,160 0,160" class="waterdeep" opacity="0.7"/>
+        <polygon points="230,140 260,105 290,140" class="rock" opacity="0.85"/>
+      </svg>
+      <p class="body-text">সমুদ্রপৃষ্ঠের ওপরে জেগে থাকা উঁচু ভূমিকে <b>দ্বীপ</b>, আর সমুদ্রতলের সংকীর্ণ-দীর্ঘ উঁচু পর্বতশ্রেণিকে <b>শৈলশিরা</b> বলে।</p>
+    </div>
+
+    <div class="slide">
+      <div class="badge">১৪</div>
+      <h2>এক নজরে সারসংক্ষেপ</h2>
+      <div class="divider"></div>
+      <svg class="illus" viewBox="0 0 500 100">
+        <text x="60" y="55" class="lbl" text-anchor="middle" font-size="14">পর্বত</text>
+        <text x="160" y="55" class="lbl" text-anchor="middle" font-size="14">পাহাড়</text>
+        <text x="260" y="55" class="lbl" text-anchor="middle" font-size="14">মালভূমি</text>
+        <text x="360" y="55" class="lbl" text-anchor="middle" font-size="14">সমভূমি</text>
+        <text x="460" y="55" class="lbl" text-anchor="middle" font-size="14">সাগর</text>
+      </svg>
+      <p class="body-text">স্থলভাগের ভূমিরূপ তিন প্রকার — <b>পাহাড়-পর্বত, মালভূমি, সমভূমি</b>। আর সমুদ্রতলের ভূমিরূপ চার প্রকার — <b>মহীসোপান, মহীঢাল, গভীর সমুদ্রের সমভূমি, গভীর সমুদ্রখাত</b>। এবার চলো এই জ্ঞান দিয়ে কুইজে নিজেকে যাচাই করি।</p>
+    </div>
+
+    <div class="slide">
+      <div class="badge">১৫</div>
+      <h2>এখন প্র্যাকটিসের পালা 📝</h2>
+      <div class="divider"></div>
+      <p class="body-text">এবার আমরা যাব ইন্টারেক্টিভ কুইজে — MCQ, শূন্যস্থান, মিলকরণ, সংক্ষিপ্ত ও বড় প্রশ্ন — সব প্র্যাকটিস করব। তোমরাও বারবার প্র্যাকটিস করতে পারবে এই লিংকে: <b>abdussalam2026.github.io/my-first-project</b></p>
+    </div>
+
+  </div>
+
+  <!-- FOOTER / NAV -->
+  <div class="footer">
+    <div class="footer-brand">© ASR Academy — অধ্যায় ৮: ভূমিরূপ</div>
+    <div class="nav-controls">
+      <button class="nav-btn" id="prevBtn" onclick="go(-1)">◀ আগের</button>
+      <div class="progress-label" id="progLabel">১/১৫</div>
+      <div class="progress-bar"><div class="progress-fill" id="progFill" style="width:6.6%"></div></div>
+      <button class="nav-btn" id="nextBtn" onclick="go(1)">পরের ▶</button>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let idx = 0;
+  const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+  function toBn(n){ return String(n).split('').map(d=>bnDigits[d]).join(''); }
+
+  function render(){
+    slides.forEach((s,i)=> s.classList.toggle('active', i===idx));
+    document.getElementById('progLabel').textContent = toBn(idx+1)+'/'+toBn(slides.length);
+    document.getElementById('progFill').style.width = ((idx+1)/slides.length*100)+'%';
+    document.getElementById('prevBtn').disabled = idx===0;
+    document.getElementById('nextBtn').disabled = idx===slides.length-1;
+  }
+  function go(dir){
+    const next = idx+dir;
+    if(next<0 || next>=slides.length) return;
+    idx = next; render();
+  }
+  document.addEventListener('keydown', (e)=>{
+    if(e.key==='ArrowRight' || e.key===' ') { e.preventDefault(); go(1); }
+    if(e.key==='ArrowLeft') { e.preventDefault(); go(-1); }
+  });
+  render();
+</script>
+</body>
+</html>
